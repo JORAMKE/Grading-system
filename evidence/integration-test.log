@@ -1,0 +1,8 @@
+2026-12-11T11:44:12.0707445+03:00 [INFO ] [server] GradeService bound in registry localhost:50667
+2026-12-11T11:44:13.1818581+03:00 [INFO ] [server] subscribe KYU002 lease=60000ms
+2026-12-11T11:44:13.1848593+03:00 [INFO ] [server] subscribe KYU001 lease=60000ms
+2026-12-11T11:44:14.0617169+03:00 [INFO ] [server] submitMark KYU001/SPC2401=78 req=b28d553f-def6-4caa-9220-1fb84c8d5764
+2026-12-11T11:44:15.1343275+03:00 [INFO ] [server] submitMark KYU002/SPC2401=64 req=cad70f2a-7f98-475a-9f69-64abe77ce944
+2026-12-11T11:44:16.2591488+03:00 [INFO ] [server] publishMarks SPC2401: notifying 2 subscriber(s)
+2026-12-11T11:44:16.4239784+03:00 [INFO ] [notifier] delivered SPC2401 to KYU002
+2026-12-11T11:44:16.4285062+03:00 [INFO ] [notifier] delivered SPC2401 to KYU001

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KYU Campus Grade</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, sans-serif;
+            color: #172033;
+            background: #f3f6fb;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        main {
+            width: min(36rem, calc(100% - 3rem));
+            padding: 2rem;
+            border: 1px solid #dce3ee;
+            border-radius: 1rem;
+            background: white;
+            box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #174ea6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            background: #e6f4ea;
+            color: #137333;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <p class="status">Web app running</p>
+    <h1>KYU Campus Grade</h1>
+    <p>The browser interface is ready for local testing with the grading service.</p>
+    <p><a th:href="@{/grades}">Open student grade lookup</a></p>
+</main>
+</body>
+</html>

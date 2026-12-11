@@ -1,0 +1,9 @@
+2026-12-11T11:43:55.3396545+03:00 [INFO ] [server] GradeService bound in registry localhost:58505
+2026-12-11T11:43:56.9171801+03:00 [INFO ] [server] subscribe LIVE lease=60000ms
+2026-12-11T11:43:56.9204005+03:00 [INFO ] [server] subscribe DEAD lease=60000ms
+2026-12-11T11:43:58.0916369+03:00 [INFO ] [server] submitMark DEAD/SPC2401=50 req=19f02768-2a87-451c-9aae-96cce55ed15e
+2026-12-11T11:43:59.9666413+03:00 [INFO ] [server] submitMark LIVE/SPC2401=60 req=dd0278be-2b07-4fdc-a5e3-dbab5a9213e2
+2026-12-11T11:44:01.7052824+03:00 [INFO ] [server] publishMarks SPC2401: notifying 2 subscriber(s)
+2026-12-11T11:44:02.6359285+03:00 [WARN ] [notifier] listener of DEAD unreachable; skipped and removed | java.rmi.ConnectException: Connection refused to host: 127.0.0.1; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2026-12-11T11:44:02.6844427+03:00 [INFO ] [notifier] delivered SPC2401 to LIVE
