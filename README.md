@@ -35,13 +35,41 @@ window used to start the grade server (never commit or share the password):
 ```powershell
 $env:KYU_STORAGE = "mysql"
 $env:KYU_DB_USER = "your-local-mysql-user"
-$env:KYU_DB_PASSWORD = "your-local-mysql-password"
-java -cp target\classes ke.ac.kyu.grade.server.ServerMain
+$secure = Read-Host "MySQL password" -AsSecureString
+$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+try {
+    $env:KYU_DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
+    mvn "-Dexec.mainClass=ke.ac.kyu.grade.server.ServerMain" exec:java
+} finally {
+    Remove-Item Env:KYU_DB_PASSWORD -ErrorAction SilentlyContinue
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+}
 ```
 The connection URL defaults to `jdbc:mysql://127.0.0.1:3306/kyu_campus_grade`; override it with
 `KYU_DB_URL` if your local MySQL uses a different address or port. The RMI registry must be running
 first. Database credentials are required only by the grade server; the web app continues to call it
 through RMI.
+
+## Import a CSV into the MySQL staging table
+Workbench's `LOAD DATA LOCAL INFILE` may be blocked by its client security settings. Instead, use the
+project importer, which reads the CSV in Java and inserts validated rows into the empty `grade_import`
+table without enabling `LOCAL INFILE`:
+```powershell
+$env:KYU_DB_USER = "your-local-mysql-user"
+$secure = Read-Host "MySQL password" -AsSecureString
+$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+try {
+    $env:KYU_DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
+    mvn "-Dexec.mainClass=ke.ac.kyu.grade.server.CsvGradeImporter" `
+        "-Dexec.args=C:/path/to/fictional_student_grades.csv" exec:java
+} finally {
+    Remove-Item Env:KYU_DB_PASSWORD -ErrorAction SilentlyContinue
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+}
+```
+Do not commit credentials or CSV records. The importer refuses a non-empty staging table, validates
+the four expected headers, marks in the 0..100 range, and duplicate student/unit pairs. After import,
+review the staged rows before copying them into `students` and `grades`.
 
 ## Run the RMI clients (four terminals, from the project root)
 Host, ports and timeouts come from `config.properties` or `-D` flags: nothing is hard-coded.

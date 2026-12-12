@@ -10,7 +10,7 @@ mvn -q -DskipTests package
 CP=target/classes
 case "${1:-}" in
   registry) shift; exec java -cp "$CP" ke.ac.kyu.grade.server.RegistryMain "$@" ;;
-  server)   shift; exec java -cp "$CP" ke.ac.kyu.grade.server.ServerMain "$@" ;;
+  server)   shift; exec mvn -q -Dexec.mainClass=ke.ac.kyu.grade.server.ServerMain exec:java ;;
   lecturer) shift; exec java -cp "$CP" ke.ac.kyu.grade.client.LecturerClient "$@" ;;
   student)  shift; exec java -cp "$CP" ke.ac.kyu.grade.client.StudentClient "$@" ;;
   benchmark) shift
